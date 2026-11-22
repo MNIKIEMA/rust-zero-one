@@ -1,0 +1,52 @@
+[package]
+name = "rust-zero-one"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+resolver = "3"
+members = ["projects/*"]
+
+[[example]]
+name = "calculator"
+path = "exercises/basics/calculator.rs"
+
+[[example]]
+name = "simple-loop"
+path = "exercises/basics/simple_loop.rs"
+
+[[example]]
+name = "if-else"
+path = "exercises/basics/if_else.rs"
+
+[[example]]
+name = "basic-control"
+path = "exercises/basics/basic_control.rs"
+
+[[example]]
+name = "looping"
+path = "exercises/basics/looping.rs"
+
+[[example]]
+name = "simple-string"
+path = "exercises/basics/simple_string.rs"
+
+[[example]]
+name = "simple-struct"
+path = "exercises/basics/simple_struct.rs"
+
+[[example]]
+name = "borrowing"
+path = "exercises/ownership/borrowing.rs"
+
+[[example]]
+name = "simple-enums"
+path = "exercises/basics/simple_enums.rs"
+
+[[example]]
+name = "pattern-matching"
+path = "exercises/basics/pattern_matching.rs"
+
+[[example]]
+name = "if-let"
+path = "exercises/basics/if_let.rs"
