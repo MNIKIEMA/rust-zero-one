@@ -27,4 +27,39 @@
 //
 // Run: cargo run --example borrowing
 
-fn main() {}
+fn word_count(s: &String) -> usize {
+    s.split_whitespace().count()
+}
+
+fn longest_word_len(s: &String) -> usize {
+    let splitted_words = s.split_whitespace();
+    let mut res: usize = 0;
+    for word in splitted_words {
+        let chars_count = word.chars().count();
+        if chars_count > res {
+            res = chars_count
+        }
+    }
+    res
+}
+
+fn contains_word(text: &String, word: &String) -> bool {
+    let splitted_words = text.split_whitespace();
+    for w in splitted_words {
+        if w.eq(word) {
+            return true;
+        }
+    }
+    false
+}
+
+fn main() {
+    let s = String::from("the quick brown fox jumps over the lazy dog");
+    let number_of_word = word_count(&s);
+    println!("The number of word is {}", number_of_word);
+    let longest_word = longest_word_len(&s);
+    println!("The longest word is {}", longest_word);
+    let word = String::from("quick");
+    let is_contain_word = contains_word(&s, &word);
+    println!("Does it contain? {}", is_contain_word);
+}
