@@ -7,7 +7,7 @@ What do they do?
 A `Vec` lives in both places: the `Vec` value itself (pointer, length, capacity) is on the stack, the elements are on the heap.
 `Vec::with_capacity(n)` only reserves heap space up front; the elements are still on the heap.
 
-```
+```text
 stack (the Vec value)        heap (the buffer)
 ┌──────────┐
 │ ptr ─────┼──────────────▶ [ 1 | 5 | 6 | _ | _ ]
@@ -32,6 +32,7 @@ println!("{:?}", y); // ✅ [1, 5, 6]
 ```
 
 Not every assignment moves:
+
 - Values are moved for types that don't implement the `Copy` trait: `Vec` and `String`
 - Types such as `i32`, `f64`, and `bool` implement the `Copy` trait and `x` will still be usable because it's copied.
 - Rule of thumb: if copying the value's bytes gives you a complete, independent value, it can be `Copy`.
@@ -52,7 +53,7 @@ while we are accessing or mutating it. Rules of borrowing:
 ### Str and String
 
 `str` is used to talk about sequence of **UTF-8 bytes**, so it is the string data itself of **unknown length**. The compiler does not know its size, so it can't put it in a plain variable.  
-So, using `let x: str = "yes";` is not allowed in Rust because Rust does not know what to allocate for it at compilation. We should use `let x: &str = "yes"` because it has a reference and the size.  Under the hood, `let x = "yes"` is String Literal and its data lives in the binary, so its type is `&'static str` and the size is known at compile time.
+So, using `let x: str = "yes";` is not allowed in Rust because Rust does not know what to allocate for it at compilation. We should use `let x: &str = "yes"` because it has a reference and the size. Under the hood, `let x = "yes"` is String Literal and its data lives in the binary, so its type is `&'static str` and the size is known at compile time.
 
 `String` owns its values and it can grow on the heap. So `let x_string: String = String::from("yes")` is allowed and we can use directly `&x_string` to borrow it.
 
@@ -70,11 +71,12 @@ It is the same concept as before, `slice` just represents data and we use `&[T]`
 Why &str and &[T] are better for parameters types?
 
 - They accept `&String`/`&Vec`, literals, and sub-slices.
-- Rust turns `&String` into `&str` and  `&Vec<T>` into `&[T]` using the deref coercion mechanism.
+- Rust turns `&String` into `&str` and `&Vec<T>` into `&[T]` using the deref coercion mechanism.
 
 ## TODO
 
 To cover:
+
 - [ ] Moves into and out of functions (passing by value moves; returning gives ownership back)
 - [ ] `clone()` example; `Copy` vs `Clone` (every `Copy` type is `Clone`, `Copy` is automatic, `clone()` is explicit and may allocate)
 - [ ] `&mut`: needs `let mut`; example breaking the one-`&mut` rule

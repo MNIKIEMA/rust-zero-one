@@ -1,0 +1,3 @@
+[global]
+line-length = 100
+disable = ["MD013", "MD014", "MD028", "MD033", "MD041"]  # MD014: `$ cmd` without output is fine in tutorials
