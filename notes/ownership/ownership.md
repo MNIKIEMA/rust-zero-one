@@ -47,6 +47,41 @@ while we are accessing or mutating it. Rules of borrowing:
 - The owner keeps ownership. The compiler ensures a reference never outlives its value
 - At any time, we can have **either many** `&T` or **exactly one** `&mut T`, never both
 
+## Borrowing and Types
+
+### Str and String
+
+`str` is used to talk about sequence of **UTF-8 bytes**, so it is the string data itself of **unknown length**. The compiler does not know its size, so it can't put it in a plain variable.  
+So, using `let x: str = "yes";` is not allowed in Rust because Rust does not know what to allocate for it at compilation. We should use `let x: &str = "yes"` because it has a reference and the size.  Under the hood, `let x = "yes"` is String Literal and its data lives in the binary, so its type is `&'static str` and the size is known at compile time.
+
+`String` owns its values and it can grow on the heap. So `let x_string: String = String::from("yes")` is allowed and we can use directly `&x_string` to borrow it.
+
+Rule of thumb: Using `&str` in function args and we can pass `&String`. We can return `String` when the caller need to own the returned value.
+
+Under the hood:
+
+- The compiler adds the `Sized` trait to types with known size at compile time.
+- `str` and `[T]` are not `Sized`, so they live behind a pointer (`&str`, `&[T]`, `Box<str>`)
+
+### Slice and Vec
+
+It is the same concept as before, `slice` just represents data and we use `&[T]` to get a reference and its size. `Vec` on the other hand owns its value and can grow.
+
+Why &str and &[T] are better for parameters types?
+
+- They accept `&String`/`&Vec`, literals, and sub-slices.
+- Rust turns `&String` into `&str` and  `&Vec<T>` into `&[T]` using the deref coercion mechanism.
+
+## TODO
+
+To cover:
+- [ ] Moves into and out of functions (passing by value moves; returning gives ownership back)
+- [ ] `clone()` example; `Copy` vs `Clone` (every `Copy` type is `Clone`, `Copy` is automatic, `clone()` is explicit and may allocate)
+- [ ] `&mut`: needs `let mut`; example breaking the one-`&mut` rule
+- [ ] Borrows end at the reference's last use, not at the closing `}`
+- [ ] Loops: `for x in v` (moves) vs `&v` vs `&mut v`
+- [ ] Slicing syntax `&s[0..3]`, `&v[1..]`; string slice positions count bytes, so a cut inside a character panics
+- [ ] Dangling references (returning `&` to a local) → lead-in to `lifetime.md`
 
 ## References
 

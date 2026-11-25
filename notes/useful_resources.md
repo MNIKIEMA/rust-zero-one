@@ -8,6 +8,7 @@
 - [a-half-hour-to-learn-rust](https://fasterthanli.me/articles/a-half-hour-to-learn-rust)
 - [pretzelhammer/learning-rust-in-2024](https://github.com/pretzelhammer/rust-blog/blob/master/posts/learning-rust-in-2024.md)
 - [how-rust-changed-me/](https://blog.startifact.com/posts/how-rust-changed-me/). He mentions the parse dont validate again. It was in my note.
+- [Tutoriel Rust - Guillaume-Gomez](https://blog.guillaume-gomez.fr/Rust)
 
 ## Postgres
 
