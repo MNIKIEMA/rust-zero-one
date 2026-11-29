@@ -50,3 +50,7 @@ path = "exercises/basics/pattern_matching.rs"
 [[example]]
 name = "if-let"
 path = "exercises/basics/if_let.rs"
+
+[[example]]
+name = "traits"
+path = "exercises/abstractions/traits.rs"
