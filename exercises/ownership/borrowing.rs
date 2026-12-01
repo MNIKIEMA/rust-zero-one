@@ -62,4 +62,7 @@ fn main() {
     let word = String::from("quick");
     let is_contain_word = contains_word(&s, &word);
     println!("Does it contain? {}", is_contain_word);
+    println!("The orginal string {}", s);
+    // Breaking things: expected `&String`, found `String`
+    // word_count(s);
 }
